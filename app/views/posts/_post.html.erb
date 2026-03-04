@@ -1,0 +1,7 @@
+<article id="<%= dom_id post %>" class="post-detail">
+  <p class="eyebrow">Post #<%= post.id %></p>
+  <h1><%= post.title %></h1>
+  <div class="prose">
+    <%= simple_format(post.body) %>
+  </div>
+</article>

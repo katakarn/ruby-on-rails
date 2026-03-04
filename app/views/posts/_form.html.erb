@@ -1,0 +1,30 @@
+<%= form_with(model: post) do |form| %>
+  <% if post.errors.any? %>
+    <div class="error-box">
+      <h2><%= pluralize(post.errors.count, "error") %> blocked this post from being saved:</h2>
+
+      <ul>
+        <% post.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-card">
+    <div class="field">
+      <%= form.label :title %>
+      <%= form.text_field :title, class: "input", placeholder: "Give the post a clear title" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :body %>
+      <%= form.textarea :body, class: "textarea", rows: 8, placeholder: "Write the main content here" %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit class: "button-primary" %>
+      <%= link_to "Cancel", posts_path, class: "button-link" %>
+    </div>
+  </div>
+<% end %>

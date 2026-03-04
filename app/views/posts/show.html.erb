@@ -1,0 +1,11 @@
+<% content_for :title, @post.title %>
+
+<section class="stack">
+  <%= render @post %>
+
+  <div class="action-row">
+    <%= link_to "Edit post", edit_post_path(@post), class: "button-secondary" %>
+    <%= link_to "Back to posts", posts_path, class: "button-link" %>
+    <%= button_to "Delete post", @post, method: :delete, class: "button-danger", form: { class: "inline-form" } %>
+  </div>
+</section>

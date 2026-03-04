@@ -1,0 +1,16 @@
+<% content_for :title, "Editing post" %>
+
+<section class="stack">
+  <div>
+    <p class="eyebrow">Update content</p>
+    <h1 class="section-title">Edit post</h1>
+    <p class="section-copy">Change the content, submit, and verify the update flow.</p>
+  </div>
+
+  <%= render "form", post: @post %>
+
+  <div class="action-row">
+    <%= link_to "View post", @post, class: "button-secondary" %>
+    <%= link_to "Back to posts", posts_path, class: "button-link" %>
+  </div>
+</section>

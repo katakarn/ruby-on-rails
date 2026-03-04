@@ -1,0 +1,96 @@
+<% content_for :title, "Rails Lab" %>
+
+<section class="hero-panel">
+  <p class="eyebrow">Rails full-stack starter</p>
+  <h1>One app, one codebase, both frontend and backend.</h1>
+  <p class="lede">
+    You now have a working Rails 8 app with a live Post CRUD. Use this page as the control room
+    while you shape the real product.
+  </p>
+
+  <div class="button-row">
+    <%= link_to "Browse posts", posts_path, class: "button-primary" %>
+    <%= link_to "Write a post", new_post_path, class: "button-secondary" %>
+  </div>
+
+  <div class="metrics-grid">
+    <article class="metric-card">
+      <span class="metric-value"><%= @post_count %></span>
+      <span class="metric-label">posts in the database</span>
+    </article>
+
+    <article class="metric-card">
+      <span class="metric-value">3</span>
+      <span class="metric-label">clear next feature lanes</span>
+    </article>
+
+    <article class="metric-card">
+      <span class="metric-value">1</span>
+      <span class="metric-label">place to start building today</span>
+    </article>
+  </div>
+</section>
+
+<section class="stack">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">Feature tracks</p>
+      <h2 class="section-title">Build in layers instead of all at once.</h2>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <% @feature_tracks.each do |track| %>
+      <article class="feature-card">
+        <p class="badge"><%= track[:status] %></p>
+        <h3><%= track[:name] %></h3>
+        <p><%= track[:summary] %></p>
+
+        <% if track[:path].present? %>
+          <%= link_to track[:label], track[:path], class: "button-link" %>
+        <% else %>
+          <span class="button-link button-link--muted"><%= track[:label] %></span>
+        <% end %>
+      </article>
+    <% end %>
+  </div>
+</section>
+
+<section id="roadmap" class="panel stack">
+  <div>
+    <p class="eyebrow">Suggested build order</p>
+    <h2 class="section-title">A practical path for your next moves.</h2>
+  </div>
+
+  <ol class="roadmap-list">
+    <li>Create and manage content with the Post CRUD that is already live.</li>
+    <li>Add the next business resource, such as products, services, or listings.</li>
+    <li>Add user accounts once private workflows and permissions actually matter.</li>
+  </ol>
+</section>
+
+<section class="stack">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">Recent content</p>
+      <h2 class="section-title">The latest posts in this app.</h2>
+    </div>
+  </div>
+
+  <% if @recent_posts.any? %>
+    <div class="preview-grid">
+      <% @recent_posts.each do |post| %>
+        <article class="preview-card">
+          <h3><%= link_to post.title, post, class: "plain-link" %></h3>
+          <p><%= truncate(post.body, length: 120) %></p>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="panel empty-state">
+      <h3>No posts yet</h3>
+      <p>Create one post and this section becomes your lightweight dashboard.</p>
+      <%= link_to "Create the first post", new_post_path, class: "button-primary" %>
+    </div>
+  <% end %>
+</section>
